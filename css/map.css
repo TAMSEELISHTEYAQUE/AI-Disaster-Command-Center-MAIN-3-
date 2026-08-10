@@ -1,0 +1,435 @@
+/* ==========================================================================
+   ADCC MAP — Leaflet Customization for Emergency Operations
+   ========================================================================== */
+
+/* ---- BASE MAP CONTAINER ---- */
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+  background: var(--color-abyss);
+}
+
+.leaflet-container {
+  background: var(--color-abyss) !important;
+  font-family: var(--font-ui) !important;
+  font-size: var(--fs-sm) !important;
+}
+
+/* ---- TILE LAYER FILTER (Dark Mode Enforcement) ---- */
+.leaflet-tile-pane img {
+  filter: brightness(0.7) contrast(1.1) saturate(0.8) !important;
+}
+
+/* Force dark tiles for common providers */
+.leaflet-tile-pane img[src*="openstreetmap"],
+.leaflet-tile-pane img[src*="cartodb"],
+.leaflet-tile-pane img[src*="stamen"] {
+  filter: brightness(0.6) contrast(1.2) saturate(0.6) hue-rotate(180deg) invert(0.9) !important;
+}
+
+/* ---- ZOOM CONTROL ---- */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: var(--color-panel-bg) !important;
+  color: var(--color-text-primary) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--color-panel-border) !important;
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  font-size: var(--fs-lg) !important;
+  font-weight: var(--fw-bold) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--color-hover) !important;
+  color: var(--color-primary-bright) !important;
+}
+
+.leaflet-control-zoom a:first-child {
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
+  border-bottom: none !important;
+}
+
+/* ---- ATTRIBUTION ---- */
+.leaflet-control-attribution {
+  background: rgba(5, 8, 16, 0.85) !important;
+  border-radius: var(--radius-sm) 0 0 0 !important;
+  border: none !important;
+  border-top: 1px solid var(--color-panel-border) !important;
+  border-right: 1px solid var(--color-panel-border) !important;
+  font-size: 10px !important;
+  color: var(--color-text-secondary) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-primary-bright) !important;
+  text-decoration: none !important;
+}
+
+.leaflet-control-attribution a:hover {
+  text-decoration: underline !important;
+}
+
+/* ---- CUSTOM MARKERS ---- */
+.adcc-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast);
+  cursor: pointer;
+}
+
+.adcc-marker:hover {
+  transform: scale(1.15);
+  z-index: 1000 !important;
+}
+
+.adcc-marker.critical { background: var(--color-critical); }
+.adcc-marker.high { background: var(--color-high); }
+.adcc-marker.warning { background: var(--color-warning); }
+.adcc-marker.operational { background: var(--color-operational); }
+.adcc-marker.info { background: var(--color-primary); }
+
+.adcc-marker i {
+  color: white;
+  font-size: 14px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.adcc-marker.pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: markerPulse 2s ease-out infinite;
+}
+
+.adcc-marker.critical.pulse::before { color: var(--color-critical); }
+.adcc-marker.high.pulse::before { color: var(--color-high); }
+
+@keyframes markerPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ---- CLUSTER MARKERS ---- */
+.marker-cluster {
+  background: transparent !important;
+  border: none !important;
+}
+
+.marker-cluster div {
+  background: transparent !important;
+  border: none !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.marker-cluster-small { background: rgba(0, 102, 255, 0.2) !important; border: 2px solid var(--color-primary) !important; }
+.marker-cluster-medium { background: rgba(255, 176, 32, 0.2) !important; border: 2px solid var(--color-warning) !important; }
+.marker-cluster-large { background: rgba(255, 59, 48, 0.2) !important; border: 2px solid var(--color-critical) !important; }
+
+.marker-cluster div span {
+  font-family: var(--font-command) !important;
+  font-size: 12px !important;
+  font-weight: var(--fw-bold) !important;
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+  line-height: 1 !important;
+}
+
+/* ---- POPUPS ---- */
+.leaflet-popup {
+  z-index: 3000 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--color-panel-bg) !important;
+  border: 1px solid var(--color-panel-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  padding: var(--space-3) !important;
+  min-width: 240px;
+  max-width: 360px;
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-ui) !important;
+  font-size: var(--fs-sm) !important;
+  line-height: var(--lh-normal) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-panel-bg) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--color-text-secondary) !important;
+  padding: var(--space-2) !important;
+  font-size: var(--fs-lg) !important;
+  transition: color var(--transition-fast) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--color-critical) !important;
+}
+
+/* Custom Popup Content */
+.adcc-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-panel-border);
+}
+
+.adcc-popup-title {
+  font-family: var(--font-command);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-bright);
+  flex: 1;
+}
+
+.adcc-popup-severity {
+  flex-shrink: 0;
+}
+
+.adcc-popup-body {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+}
+
+.adcc-popup-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.adcc-popup-label {
+  color: var(--color-text-secondary);
+  font-family: var(--font-command);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.adcc-popup-value {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.adcc-popup-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-panel-border);
+}
+
+.adcc-popup-actions .btn {
+  flex: 1;
+  font-size: var(--fs-xs);
+  padding: var(--space-1) var(--space-2);
+}
+
+/* ---- ROUTING LINES ---- */
+.leaflet-routing-geoms {
+  z-index: 200 !important;
+}
+
+.leaflet-routing-geoms .leaflet-interactive {
+  stroke-width: 4 !important;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.leaflet-routing-geoms .route-primary {
+  stroke: var(--color-primary-bright) !important;
+  stroke-dasharray: none !important;
+}
+
+.leaflet-routing-geoms .route-alternative {
+  stroke: var(--color-warning) !important;
+  stroke-dasharray: 8, 6 !important;
+}
+
+.leaflet-routing-geoms .route-lower-risk {
+  stroke: var(--color-operational) !important;
+  stroke-dasharray: none !important;
+  stroke-width: 5 !important;
+}
+
+/* ---- LAYER CONTROL ---- */
+.leaflet-control-layers {
+  background: var(--color-panel-bg) !important;
+  border: 1px solid var(--color-panel-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: var(--space-2) !important;
+}
+
+.leaflet-control-layers-expanded {
+  padding: var(--space-3) !important;
+}
+
+.leaflet-control-layers-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--space-2) !important;
+}
+
+.leaflet-control-layers-base,
+.leaflet-control-layers-overlays {
+  padding: 0 !important;
+  border: none !important;
+}
+
+.leaflet-control-layers label {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--space-2) !important;
+  padding: var(--space-2) var(--space-3) !important;
+  font-family: var(--font-ui) !important;
+  font-size: var(--fs-sm) !important;
+  color: var(--color-text-primary) !important;
+  background: var(--color-glass-bg) !important;
+  border: 1px solid var(--color-glass-border) !important;
+  border-radius: var(--radius-md) !important;
+  cursor: pointer !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.leaflet-control-layers label:hover {
+  border-color: var(--color-panel-border-bright) !important;
+  background: var(--color-hover) !important;
+}
+
+.leaflet-control-layers input[type="radio"],
+.leaflet-control-layers input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  accent-color: var(--color-primary) !important;
+  cursor: pointer !important;
+}
+
+.leaflet-control-layers-separator {
+  height: 1px !important;
+  background: var(--color-panel-border) !important;
+  margin: var(--space-2) 0 !important;
+}
+
+/* ---- DRAW CONTROL ---- */
+.leaflet-draw-toolbar {
+  background: var(--color-panel-bg) !important;
+  border: 1px solid var(--color-panel-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.leaflet-draw-toolbar a {
+  background: var(--color-glass-bg) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--color-glass-border) !important;
+  color: var(--color-text-primary) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.leaflet-draw-toolbar a:hover {
+  background: var(--color-hover) !important;
+  color: var(--color-primary-bright) !important;
+}
+
+.leaflet-draw-toolbar a:last-child {
+  border-bottom: none !important;
+  border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
+}
+
+.leaflet-draw-toolbar a:first-child {
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+}
+
+/* ---- MEASURE CONTROL ---- */
+.leaflet-control-measure {
+  background: var(--color-panel-bg) !important;
+  border: 1px solid var(--color-panel-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.leaflet-control-measure a {
+  background: var(--color-glass-bg) !important;
+  color: var(--color-text-primary) !important;
+  border: none !important;
+}
+
+.leaflet-control-measure-result {
+  background: var(--color-midnight) !important;
+  border: 1px solid var(--color-panel-border) !important;
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--fs-xs) !important;
+}
+
+/* ---- CUSTOM CONTROL POSITIONING ---- */
+.leaflet-top.leaflet-right .leaflet-control {
+  margin-right: calc(var(--space-4) + var(--intelligence-panel-width)) !important;
+}
+
+.intelligence-panel.open ~ .map-container .leaflet-top.leaflet-right .leaflet-control {
+  margin-right: var(--space-4) !important;
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes routeDraw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.route-animated {
+  animation: routeDraw 1.5s ease-out forwards;
+}
+
+/* ---- HIGH CONTRAST MODE ---- */
+@media (prefers-contrast: high) {
+  .leaflet-tile-pane img {
+    filter: brightness(0.5) contrast(1.5) !important;
+  }
+  
+  .adcc-marker {
+    border-width: 3px;
+  }
+}

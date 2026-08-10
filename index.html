@@ -1,95 +1,294 @@
-adcc/
-├── index.html                 # Single-page application entry
-├── assets/
-│   ├── css/
-│   │   ├── variables.css      # Design tokens (colors, fonts, spacing)
-│   │   ├── layout.css         # Command center grid/flex layout
-│   │   ├── components.css     # Reusable UI components
-│   │   ├── map.css            # Leaflet map overrides
-│   │   ├── modules/           # Module-specific styles
-│   │   │   ├── incidents.css
-│   │   │   ├── intelligence.css
-│   │   │   ├── response.css
-│   │   │   ├── mission.css
-│   │   │   ├── routing.css
-│   │   │   ├── shelters.css
-│   │   │   ├── alerts.css
-│   │   │   ├── analytics.css
-│   │   │   ├── reports.css
-│   │   │   └── timeline.css
-│   │   └── animations.css     # Meaningful motion
-│   ├── js/
-│   │   ├── core/
-│   │   │   ├── app.js         # Application bootstrap & state
-│   │   │   ├── store.js       # Centralized state management
-│   │   │   ├── events.js      # Event bus for cross-module communication
-│   │   │   ├── router.js      # Module navigation (hash-based)
-│   │   │   └── config.js      # Constants, endpoints, demo data
-│   │   ├── services/          # Modular data/intelligence services
-│   │   │   ├── incidentService.js
-│   │   │   ├── citizenService.js
-│   │   │   ├── resourceService.js
-│   │   │   ├── missionService.js
-│   │   │   ├── routingService.js      # OSRM integration
-│   │   │   ├── shelterService.js
-│   │   │   ├── hospitalService.js
-│   │   │   ├── weatherService.js
-│   │   │   ├── earthquakeService.js
-│   │   │   ├── satelliteService.js
-│   │   │   ├── aiService.js            # Risk assessment, fusion
-│   │   │   ├── alertService.js
-│   │   │   └── reportService.js        # PDF generation
-│   │   ├── modules/           # UI modules (each self-contained)
-│   │   │   ├── commandBar.js
-│   │   │   ├── sidebar.js
-│   │   │   ├── overview.js
-│   │   │   ├── incidents.js            # Latest Incidents (primary)
-│   │   │   ├── incidentIntelligence.js # Deep-dive workspace
-│   │   │   ├── disasterMap.js          # GIS Command Map
-│   │   │   ├── aiIntelligence.js       # Explainable AI panel
-│   │   │   ├── citizenReports.js
-│   │   │   ├── responseOps.js
-│   │   │   ├── missionControl.js
-│   │   │   ├── alerts.js
-│   │   │   ├── weather.js
-│   │   │   ├── earthquakes.js
-│   │   │   ├── satellite.js
-│   │   │   ├── sheltersHospitals.js
-│   │   │   ├── analytics.js
-│   │   │   ├── reports.js
-│   │   │   ├── settings.js
-│   │   │   └── help.js
-│   │   ├── components/        # Reusable UI components
-│   │   │   ├── IncidentCard.js
-│   │   │   ├── RiskMeter.js
-│   │   │   ├── RouteComparison.js
-│   │   │   ├── ResourceCard.js
-│   │   │   ├── MissionCard.js
-│   │   │   ├── Timeline.js
-│   │   │   ├── DataSourceBadge.js
-│   │   │   ├── AlertBanner.js
-│   │   │   └── ConfirmationModal.js
-│   │   ├── utils/
-│   │   │   ├── date.js
-│   │   │   ├── geo.js
-│   │   │   ├── formatting.js
-│   │   │   ├── validation.js
-│   │   │   └── pdf.js
-│   │   └── demo/
-│   │       └── assamFloodDemo.js      # Connected end-to-end demo
-│   └── lib/
-│       ├── leaflet.min.js
-│       ├── chart.min.js
-│       ├── jspdf.umd.min.js
-│       └── fontawesome.min.js
-├── data/
-│   └── demo/                  # Structured demo datasets
-│       ├── incidents.json
-│       ├── citizenReports.json
-│       ├── resources.json
-│       ├── shelters.json
-│       ├── hospitals.json
-│       ├── weather.json
-│       ├── earthquakes.json
-│       └── satellite.json
-└── README.md
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Disaster Command Center — Emergency Operations Platform">
+  <meta name="theme-color" content="#050810">
+  <title>ADCC | AI Disaster Command Center</title>
+  
+  <!-- Design Tokens & Layout -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  
+  <!-- Module Styles -->
+  <link rel="stylesheet" href="assets/css/modules/incidents.css">
+  <link rel="stylesheet" href="assets/css/modules/intelligence.css">
+  <link rel="stylesheet" href="assets/css/modules/response.css">
+  <link rel="stylesheet" href="assets/css/modules/mission.css">
+  <link rel="stylesheet" href="assets/css/modules/routing.css">
+  <link rel="stylesheet" href="assets/css/modules/shelters.css">
+  <link rel="stylesheet" href="assets/css/modules/alerts.css">
+  <link rel="stylesheet" href="assets/css/modules/analytics.css">
+  <link rel="stylesheet" href="assets/css/modules/reports.css">
+  <link rel="stylesheet" href="assets/css/modules/timeline.css">
+  
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="assets/lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/lib/leaflet/leaflet.awesome-markers.css">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome (local fallback) -->
+  <link rel="stylesheet" href="assets/lib/fontawesome/css/all.min.css">
+</head>
+<body class="adcc-body">
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-container">
+      <div class="boot-logo">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="8" fill="currentColor"/>
+          <path d="M32 12V52M12 32H52" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="boot-title">ADCC</div>
+      <div class="boot-subtitle">AI DISASTER COMMAND CENTER</div>
+      <div class="boot-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="boot-progress-bar" id="boot-progress-bar"></div>
+      </div>
+      <div class="boot-status" id="boot-status">INITIALIZING CORE SYSTEMS...</div>
+      <div class="boot-version">v2.0.0-OPERATIONAL</div>
+    </div>
+  </div>
+
+  <!-- MAIN APP (hidden until boot complete) -->
+  <div id="app" class="adcc-app" hidden>
+    <!-- TOP COMMAND BAR -->
+    <header id="command-bar" class="command-bar" role="banner">
+      <div class="command-bar-left">
+        <div class="adcc-identity">
+          <span class="adcc-badge">ADCC</span>
+          <span class="adcc-full">AI DISASTER COMMAND CENTER</span>
+        </div>
+        <div class="system-status-cluster" id="system-status-cluster">
+          <div class="status-item" data-status="system">
+            <span class="status-dot" id="sys-dot"></span>
+            <span class="status-label">SYSTEM</span>
+            <span class="status-value" id="sys-value">OPERATIONAL</span>
+          </div>
+          <div class="status-item" data-status="ai">
+            <span class="status-dot" id="ai-dot"></span>
+            <span class="status-label">AI</span>
+            <span class="status-value" id="ai-value">ACTIVE</span>
+          </div>
+          <div class="status-item" data-status="data">
+            <span class="status-dot" id="data-dot"></span>
+            <span class="status-label">DATA</span>
+            <span class="status-value" id="data-value">CONNECTED</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="command-bar-center">
+        <div class="incident-counters" id="incident-counters">
+          <div class="counter critical" id="counter-critical">
+            <span class="counter-value" id="critical-count">0</span>
+            <span class="counter-label">CRITICAL</span>
+          </div>
+          <div class="counter active" id="counter-active">
+            <span class="counter-value" id="active-count">0</span>
+            <span class="counter-label">ACTIVE</span>
+          </div>
+          <div class="counter monitoring" id="counter-monitoring">
+            <span class="counter-value" id="monitoring-count">0</span>
+            <span class="counter-label">MONITORING</span>
+          </div>
+        </div>
+        <div class="live-clock" id="live-clock" aria-live="off">
+          <span class="clock-time" id="clock-time">--:--:--</span>
+          <span class="clock-date" id="clock-date">---- -- --</span>
+          <span class="clock-tz">UTC</span>
+        </div>
+      </div>
+      
+      <div class="command-bar-right">
+        <div class="data-freshness" id="data-freshness">
+          <span class="freshness-indicator" id="freshness-dot"></span>
+          <span class="freshness-text" id="freshness-text">LIVE</span>
+          <span class="freshness-updated" id="freshness-updated">Just now</span>
+        </div>
+        <button class="icon-btn" id="notifications-btn" aria-label="Notifications" aria-expanded="false">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge" id="notification-badge" hidden>0</span>
+        </button>
+        <div class="operator-profile" id="operator-profile">
+          <div class="operator-avatar" id="operator-avatar">OP</div>
+          <div class="operator-info">
+            <span class="operator-name" id="operator-name">OPERATOR</span>
+            <span class="operator-role" id="operator-role">DISASTER OPERATIONS</span>
+          </div>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- NOTIFICATIONS PANEL -->
+    <aside id="notifications-panel" class="notifications-panel" role="region" aria-label="Notifications" hidden>
+      <div class="panel-header">
+        <h3>NOTIFICATIONS</h3>
+        <button class="icon-btn" id="notifications-close" aria-label="Close notifications"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="panel-content" id="notifications-list"></div>
+    </aside>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
+      <!-- SIDEBAR -->
+      <nav id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-header">
+          <h2>MODULES</h2>
+          <button class="icon-btn sidebar-toggle" id="sidebar-toggle" aria-label="Collapse sidebar" aria-expanded="true">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+        <ul class="sidebar-menu" id="sidebar-menu" role="listbox">
+          <li class="sidebar-section">PRIMARY OPERATIONS</li>
+          <li role="option" data-module="overview" class="active"><i class="fas fa-tachometer-alt"></i><span>Overview</span></li>
+          <li role="option" data-module="incidents"><i class="fas fa-fire"></i><span>Latest Incidents</span><span class="menu-badge" id="menu-badge-incidents">0</span></li>
+          <li role="option" data-module="map"><i class="fas fa-map-marked-alt"></i><span>Disaster Map</span></li>
+          <li role="option" data-module="ai-intelligence"><i class="fas fa-brain"></i><span>AI Intelligence</span></li>
+          
+          <li class="sidebar-section">INTELLIGENCE</li>
+          <li role="option" data-module="citizen-reports"><i class="fas fa-user-friends"></i><span>Citizen Reports</span><span class="menu-badge" id="menu-badge-reports">0</span></li>
+          <li role="option" data-module="weather"><i class="fas fa-cloud-sun-rain"></i><span>Weather</span></li>
+          <li role="option" data-module="earthquakes"><i class="fas fa-wave-square"></i><span>Earthquakes</span></li>
+          <li role="option" data-module="satellite"><i class="fas fa-satellite"></i><span>Satellite Intel</span></li>
+          
+          <li class="sidebar-section">RESPONSE</li>
+          <li role="option" data-module="response-ops"><i class="fas fa-truck-medical"></i><span>Response Ops</span></li>
+          <li role="option" data-module="mission-control"><i class="fas fa-tasks"></i><span>Mission Control</span></li>
+          <li role="option" data-module="shelters-hospitals"><i class="fas fa-hospital"></i><span>Shelters &amp; Hospitals</span></li>
+          <li role="option" data-module="alerts"><i class="fas fa-exclamation-triangle"></i><span>Alert Center</span><span class="menu-badge" id="menu-badge-alerts">0</span></li>
+          
+          <li class="sidebar-section">ANALYSIS &amp; RECORDS</li>
+          <li role="option" data-module="analytics"><i class="fas fa-chart-line"></i><span>Analytics</span></li>
+          <li role="option" data-module="reports"><i class="fas fa-file-alt"></i><span>Reports</span></li>
+          <li role="option" data-module="timeline"><i class="fas fa-history"></i><span>Timeline</span></li>
+          
+          <li class="sidebar-section">SYSTEM</li>
+          <li role="option" data-module="settings"><i class="fas fa-cog"></i><span>Settings</span></li>
+          <li role="option" data-module="help"><i class="fas fa-question-circle"></i><span>Help</span></li>
+        </ul>
+        <div class="sidebar-footer">
+          <div class="demo-trigger" id="demo-trigger">
+            <i class="fas fa-play-circle"></i>
+            <span>START DEMO: ASSAM FLOOD</span>
+          </div>
+          <div class="sidebar-version">ADCC v2.0.0</div>
+        </div>
+      </nav>
+
+      <!-- MAIN CONTENT AREA -->
+      <main id="main-content" class="main-content" role="main">
+        <!-- Modules will be rendered here -->
+      </main>
+    </div>
+
+    <!-- MAP CONTAINER (persistent, overlaid by modules) -->
+    <div id="map-container" class="map-container" aria-hidden="true">
+      <div id="leaflet-map" class="leaflet-map"></div>
+      <div class="map-controls" id="map-controls">
+        <div class="map-layer-control" id="map-layer-control"></div>
+        <div class="map-tools">
+          <button class="map-tool-btn" id="map-tool-locate" aria-label="Locate me" title="Locate Me"><i class="fas fa-crosshairs"></i></button>
+          <button class="map-tool-btn" id="map-tool-measure" aria-label="Measure distance" title="Measure"><i class="fas fa-ruler"></i></button>
+          <button class="map-tool-btn" id="map-tool-fullscreen" aria-label="Fullscreen map" title="Fullscreen"><i class="fas fa-expand"></i></button>
+        </div>
+        <div class="map-scale" id="map-scale"></div>
+      </div>
+    </div>
+
+    <!-- INCIDENT INTELLIGENCE PANEL (slide-over) -->
+    <aside id="intelligence-panel" class="intelligence-panel" role="region" aria-label="Incident Intelligence" hidden>
+      <div class="panel-header">
+        <div class="panel-incident-info">
+          <span class="panel-incident-id" id="panel-incident-id">--</span>
+          <span class="panel-incident-type" id="panel-incident-type">--</span>
+          <span class="panel-incident-severity" id="panel-incident-severity"></span>
+        </div>
+        <button class="icon-btn" id="intelligence-close" aria-label="Close intelligence panel"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="panel-tabs" id="panel-tabs" role="tablist"></div>
+      <div class="panel-content" id="panel-content"></div>
+    </aside>
+
+    <!-- MODAL CONTAINER -->
+    <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" hidden></div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <!-- LIBRARIES (load first) -->
+  <script src="assets/lib/leaflet/leaflet.js"></script>
+  <script src="assets/lib/chart/chart.min.js"></script>
+  <script src="assets/lib/jspdf/jspdf.umd.min.js"></script>
+  <script src="assets/lib/jspdf/jspdf.plugin.autotable.min.js"></script>
+  <script src="assets/lib/fontawesome/js/all.min.js"></script>
+
+  <!-- CORE APPLICATION -->
+  <script type="module" src="assets/js/core/config.js"></script>
+  <script type="module" src="assets/js/core/events.js"></script>
+  <script type="module" src="assets/js/core/store.js"></script>
+  <script type="module" src="assets/js/core/router.js"></script>
+  <script type="module" src="assets/js/core/app.js"></script>
+
+  <!-- SERVICES -->
+  <script type="module" src="assets/js/services/incidentService.js"></script>
+  <script type="module" src="assets/js/services/citizenService.js"></script>
+  <script type="module" src="assets/js/services/resourceService.js"></script>
+  <script type="module" src="assets/js/services/missionService.js"></script>
+  <script type="module" src="assets/js/services/routingService.js"></script>
+  <script type="module" src="assets/js/services/shelterService.js"></script>
+  <script type="module" src="assets/js/services/hospitalService.js"></script>
+  <script type="module" src="assets/js/services/weatherService.js"></script>
+  <script type="module" src="assets/js/services/earthquakeService.js"></script>
+  <script type="module" src="assets/js/services/satelliteService.js"></script>
+  <script type="module" src="assets/js/services/aiService.js"></script>
+  <script type="module" src="assets/js/services/alertService.js"></script>
+  <script type="module" src="assets/js/services/reportService.js"></script>
+
+  <!-- COMPONENTS -->
+  <script type="module" src="assets/js/components/IncidentCard.js"></script>
+  <script type="module" src="assets/js/components/RiskMeter.js"></script>
+  <script type="module" src="assets/js/components/RouteComparison.js"></script>
+  <script type="module" src="assets/js/components/ResourceCard.js"></script>
+  <script type="module" src="assets/js/components/MissionCard.js"></script>
+  <script type="module" src="assets/js/components/Timeline.js"></script>
+  <script type="module" src="assets/js/components/DataSourceBadge.js"></script>
+  <script type="module" src="assets/js/components/AlertBanner.js"></script>
+  <script type="module" src="assets/js/components/ConfirmationModal.js"></script>
+
+  <!-- MODULES -->
+  <script type="module" src="assets/js/modules/commandBar.js"></script>
+  <script type="module" src="assets/js/modules/sidebar.js"></script>
+  <script type="module" src="assets/js/modules/overview.js"></script>
+  <script type="module" src="assets/js/modules/incidents.js"></script>
+  <script type="module" src="assets/js/modules/incidentIntelligence.js"></script>
+  <script type="module" src="assets/js/modules/disasterMap.js"></script>
+  <script type="module" src="assets/js/modules/aiIntelligence.js"></script>
+  <script type="module" src="assets/js/modules/citizenReports.js"></script>
+  <script type="module" src="assets/js/modules/responseOps.js"></script>
+  <script type="module" src="assets/js/modules/missionControl.js"></script>
+  <script type="module" src="assets/js/modules/sheltersHospitals.js"></script>
+  <script type="module" src="assets/js/modules/alerts.js"></script>
+  <script type="module" src="assets/js/modules/weather.js"></script>
+  <script type="module" src="assets/js/modules/earthquakes.js"></script>
+  <script type="module" src="assets/js/modules/satellite.js"></script>
+  <script type="module" src="assets/js/modules/analytics.js"></script>
+  <script type="module" src="assets/js/modules/reports.js"></script>
+  <script type="module" src="assets/js/modules/timeline.js"></script>
+  <script type="module" src="assets/js/modules/settings.js"></script>
+  <script type="module" src="assets/js/modules/help.js"></script>
+
+  <!-- DEMO -->
+  <script type="module" src="assets/js/demo/assamFloodDemo.js"></script>
+</body>
+</html>

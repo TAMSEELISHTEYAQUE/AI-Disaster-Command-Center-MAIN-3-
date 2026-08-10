@@ -1,0 +1,155 @@
+/* ==========================================================================
+   ADCC DESIGN TOKENS — National Emergency Operations Center Aesthetic
+   ========================================================================== */
+
+:root {
+  /* ---- COLOR PALETTE ---- */
+  /* Deep Space Base */
+  --color-abyss: #050810;
+  --color-deep-space: #07111F;
+  --color-midnight: #0A1428;
+  --color-dark-navy: #0D1C3A;
+  
+  /* Operational Accents */
+  --color-primary: #0066FF;      /* Command Blue */
+  --color-primary-bright: #00E5FF; /* Telemetry Cyan */
+  --color-text-primary: #F4F8FF;  /* High-contrast white */
+  --color-text-secondary: #8EA6C8; /* Muted telemetry */
+  
+  /* Severity / Status Semantic Colors */
+  --color-critical: #FF3B30;      /* Immediate threat */
+  --color-high: #FF6A3D;          /* Elevated risk */
+  --color-warning: #FFB020;       /* Caution / Watch */
+  --color-operational: #22C55E;   /* Nominal / Active / Good */
+  --color-deployed: #0066FF;      /* In progress */
+  --color-unavailable: #6B7280;   /* Offline / Stand down */
+  
+  /* UI Surface Colors */
+  --color-panel-bg: rgba(10, 20, 40, 0.92);
+  --color-panel-border: rgba(0, 102, 255, 0.18);
+  --color-panel-border-bright: rgba(0, 229, 255, 0.3);
+  --color-glass-bg: rgba(7, 17, 31, 0.85);
+  --color-glass-border: rgba(0, 102, 255, 0.12);
+  --color-input-bg: rgba(5, 8, 16, 0.7);
+  --color-input-border: rgba(0, 102, 255, 0.25);
+  --color-input-focus: rgba(0, 229, 255, 0.4);
+  --color-hover: rgba(0, 102, 255, 0.08);
+  --color-active: rgba(0, 102, 255, 0.15);
+  --color-selected: rgba(0, 102, 255, 0.2);
+  
+  /* Status Dot Colors */
+  --color-dot-operational: #22C55E;
+  --color-dot-degraded: #FFB020;
+  --color-dot-critical: #FF3B30;
+  --color-dot-offline: #6B7280;
+  
+  /* ---- TYPOGRAPHY ---- */
+  --font-command: 'Orbitron', 'SF Mono', 'Monospace';
+  --font-ui: 'Rajdhani', 'Inter', 'system-ui', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Monospace';
+  
+  --fs-xs: 0.625rem;    /* 10px */
+  --fs-sm: 0.75rem;     /* 12px */
+  --fs-base: 0.875rem;  /* 14px */
+  --fs-md: 1rem;        /* 16px */
+  --fs-lg: 1.125rem;    /* 18px */
+  --fs-xl: 1.25rem;     /* 20px */
+  --fs-2xl: 1.5rem;     /* 24px */
+  --fs-3xl: 2rem;       /* 32px */
+  --fs-4xl: 2.5rem;     /* 40px */
+  --fs-telemetry: 3rem; /* 48px - for critical numbers */
+  
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 900;
+  
+  --lh-tight: 1.1;
+  --lh-normal: 1.4;
+  --lh-relaxed: 1.6;
+  
+  /* ---- SPACING ---- */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  
+  /* ---- LAYOUT DIMENSIONS ---- */
+  --command-bar-height: 56px;
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 64px;
+  --intelligence-panel-width: 520px;
+  --map-control-width: 320px;
+  
+  /* ---- BORDERS & RADII ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+  --border-width-bold: 2px;
+  
+  /* ---- SHADOWS & GLOW ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --glow-primary: 0 0 16px rgba(0, 102, 255, 0.3);
+  --glow-critical: 0 0 16px rgba(255, 59, 48, 0.4);
+  --glow-cyan: 0 0 20px rgba(0, 229, 255, 0.25);
+  
+  /* ---- TRANSITIONS ---- */
+  --transition-fast: 120ms ease-out;
+  --transition-normal: 200ms ease-out;
+  --transition-slow: 350ms ease-out;
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* ---- Z-INDEX LAYERS ---- */
+  --z-boot: 10000;
+  --z-modal: 9000;
+  --z-toast: 8000;
+  --z-command-bar: 7000;
+  --z-notifications: 6500;
+  --z-sidebar: 6000;
+  --z-map: 1000;
+  --z-map-controls: 2000;
+  --z-intelligence-panel: 5000;
+  --z-panel-overlay: 4500;
+  
+  /* ---- OPERATIONAL CONSTANTS ---- */
+  --pulse-duration: 2000ms;
+  --scan-duration: 3000ms;
+  --fly-duration: 1200ms;
+}
+
+/* ==========================================================================
+   SEMANTIC COLOR UTILITIES (for inline status usage)
+   ========================================================================== */
+.severity-critical { color: var(--color-critical); }
+.severity-high { color: var(--color-high); }
+.severity-warning { color: var(--color-warning); }
+.severity-operational { color: var(--color-operational); }
+.severity-low { color: var(--color-text-secondary); }
+
+.bg-critical { background: var(--color-critical); }
+.bg-high { background: var(--color-high); }
+.bg-warning { background: var(--color-warning); }
+.bg-operational { background: var(--color-operational); }
+
+.border-critical { border-color: var(--color-critical); }
+.border-high { border-color: var(--color-high); }
+.border-warning { border-color: var(--color-warning); }
+.border-operational { border-color: var(--color-operational); }
+.border-primary { border-color: var(--color-primary); }
+
+.text-primary { color: var(--color-primary); }
+.text-cyan { color: var(--color-primary-bright); }
+.text-muted { color: var(--color-text-secondary); }

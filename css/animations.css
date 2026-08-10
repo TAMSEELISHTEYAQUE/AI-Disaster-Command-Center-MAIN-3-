@@ -1,0 +1,347 @@
+/* ==========================================================================
+   ADCC ANIMATIONS — Purposeful Motion for Operational Clarity
+   ========================================================================== */
+
+/* ---- ENTRANCE ANIMATIONS ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Staggered entrance for lists */
+.animate-entrance {
+  animation: fadeIn var(--transition-normal) ease-out forwards;
+  opacity: 0;
+}
+
+.animate-entrance:nth-child(1) { animation-delay: 0ms; }
+.animate-entrance:nth-child(2) { animation-delay: 40ms; }
+.animate-entrance:nth-child(3) { animation-delay: 80ms; }
+.animate-entrance:nth-child(4) { animation-delay: 120ms; }
+.animate-entrance:nth-child(5) { animation-delay: 160ms; }
+.animate-entrance:nth-child(6) { animation-delay: 200ms; }
+.animate-entrance:nth-child(7) { animation-delay: 240ms; }
+.animate-entrance:nth-child(8) { animation-delay: 280ms; }
+
+/* ---- OPERATIONAL ANIMATIONS ---- */
+
+/* Incident Pulse - for critical incidents on map & list */
+@keyframes incidentPulse {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4);
+    border-color: var(--color-critical);
+  }
+  50% { 
+    box-shadow: 0 0 0 8px rgba(255, 59, 48, 0);
+    border-color: var(--color-critical);
+  }
+}
+
+.incident-pulse {
+  animation: incidentPulse 2s ease-out infinite;
+}
+
+.incident-pulse-subtle {
+  animation: incidentPulse 3s ease-out infinite;
+}
+
+.incident-pulse-subtle::before {
+  box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.2);
+}
+
+@keyframes incidentPulseSubtle {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
+}
+
+/* AI Scanning Animation */
+@keyframes aiScan {
+  0% { 
+    background-position: -200% center;
+    opacity: 0.3;
+  }
+  50% { opacity: 1; }
+  100% { 
+    background-position: 200% center;
+    opacity: 0.3;
+  }
+}
+
+.ai-scanning {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-scanning::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 229, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: aiScan 2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ai-scanning-text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary-bright);
+  font-family: var(--font-command);
+  font-size: var(--fs-xs);
+}
+
+.ai-scanning-text::after {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary-bright), transparent);
+  animation: aiScan 1.5s ease-in-out infinite;
+}
+
+/* Map Fly-to Transition */
+.leaflet-map.fly-transition .leaflet-tile,
+.leaflet-map.fly-transition .leaflet-marker-pane,
+.leaflet-map.fly-transition .leaflet-overlay-pane {
+  transition: transform var(--fly-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity var(--fly-duration) ease-out !important;
+}
+
+/* Route Drawing Animation */
+@keyframes routeDraw {
+  from { stroke-dashoffset: var(--route-length, 1000); }
+  to { stroke-dashoffset: 0; }
+}
+
+.route-drawing {
+  stroke-dasharray: var(--route-length, 1000) !important;
+  animation: routeDraw 1.5s ease-out forwards;
+}
+
+/* Data Refresh Pulse */
+@keyframes dataRefresh {
+  0% { transform: rotate(0deg); opacity: 1; }
+  100% { transform: rotate(360deg); opacity: 0.5; }
+}
+
+.data-refreshing .refresh-icon {
+  animation: dataRefresh 1s linear infinite;
+}
+
+/* Mission State Transitions */
+@keyframes missionStateChange {
+  0% { 
+    background: var(--color-glass-bg);
+    border-color: var(--color-glass-border);
+  }
+  50% { 
+    background: var(--color-selected);
+    border-color: var(--color-primary);
+    box-shadow: var(--glow-primary);
+  }
+  100% { 
+    background: var(--color-glass-bg);
+    border-color: var(--color-glass-border);
+  }
+}
+
+.mission-state-changed {
+  animation: missionStateChange 1s ease-out;
+}
+
+/* Alert Notification Slide */
+@keyframes alertSlideIn {
+  from { 
+    opacity: 0; 
+    transform: translateX(100%) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0) scale(1); 
+  }
+}
+
+@keyframes alertSlideOut {
+  to { 
+    opacity: 0; 
+    transform: translateX(100%) scale(0.95); 
+  }
+}
+
+.alert-notification {
+  animation: alertSlideIn 0.4s var(--transition-spring);
+}
+
+.alert-notification.removing {
+  animation: alertSlideOut 0.3s ease-in forwards;
+}
+
+/* Report Generation Progress */
+@keyframes reportProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.report-generating .progress-bar {
+  animation: reportProgress 2s ease-out forwards;
+}
+
+/* Counter Count-Up */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.counter-value.counting {
+  animation: countUp 0.4s ease-out;
+}
+
+/* Timeline Event Appear */
+@keyframes timelineAppear {
+  from { 
+    opacity: 0; 
+    transform: translateX(-20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+.timeline-event.new {
+  animation: timelineAppear 0.5s var(--transition-spring);
+}
+
+/* Panel Slide */
+.panel-slide-in {
+  animation: slideInRight var(--transition-normal) ease-out;
+}
+
+.panel-slide-out {
+  animation: slideOutRight var(--transition-normal) ease-in forwards;
+}
+
+@keyframes slideOutRight {
+  to { 
+    opacity: 0; 
+    transform: translateX(100%); 
+  }
+}
+
+/* Toast Animations */
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(100px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toastSlideOut {
+  to { opacity: 0; transform: translateX(100px) scale(0.95); }
+}
+
+.toast {
+  animation: toastSlideIn 0.3s var(--transition-spring);
+}
+
+.toast.removing {
+  animation: toastSlideOut 0.2s ease-in forwards;
+}
+
+/* Modal Animations */
+@keyframes modalBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalContentSlide {
+  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop {
+  animation: modalBackdropFade 0.2s ease-out;
+}
+
+.modal-content {
+  animation: modalContentSlide 0.3s var(--transition-spring);
+}
+
+/* Skeleton Loading */
+@keyframes skeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-glass-bg) 25%,
+    var(--color-hover) 50%,
+    var(--color-glass-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .ai-scanning::before,
+  .skeleton,
+  .data-refreshing .refresh-icon,
+  .incident-pulse,
+  .route-drawing {
+    animation: none !important;
+  }
+}
+
+/* ---- UTILITY CLASSES ---- */
+.animate-fade-in { animation: fadeIn var(--transition-normal) ease-out; }
+.animate-slide-up { animation: slideUp var(--transition-normal) ease-out; }
+.animate-slide-down { animation: slideDown var(--transition-normal) ease-out; }
+.animate-scale-in { animation: scaleIn var(--transition-normal) var(--transition-spring); }
+
+.delay-1 { animation-delay: 100ms; }
+.delay-2 { animation-delay: 200ms; }
+.delay-3 { animation-delay: 300ms; }
+.delay-4 { animation-delay: 400ms; }
+.delay-5 { animation-delay: 500ms; }
